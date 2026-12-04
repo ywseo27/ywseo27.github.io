@@ -1,10 +1,11 @@
 {% include base_path %}
+{% assign current_url = page.url | replace_first: '/index.html', '/' %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
+          <li class="masthead__menu-item masthead__menu-item--lg persist">
             <a href="{{ base_path }}/">{{ site.title }}</a>
           </li>
           {% for link in site.data.navigation.main %}
@@ -13,16 +14,22 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            {% assign selected = false %}
+            {% if current_url == link.url %}
+              {% assign selected = true %}
+            {% elsif link.url != '/' and current_url contains link.url %}
+              {% assign selected = true %}
+            {% endif %}
+            <li class="masthead__menu-item{% if selected %} selected{% endif %}{% if link.url == '/' %} persist{% endif %}">
+              <a href="{{ domain }}{{ link.url }}"{% if current_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
             </li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
           </li>
         </ul>
-        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
-        <ul class="hidden-links hidden"></ul>
+        <button class="greedy-nav__toggle hidden" type="button" aria-label="More pages" aria-expanded="false" aria-controls="overflow-navigation"><span class="navicon"></span></button>
+        <ul id="overflow-navigation" class="hidden-links hidden"></ul>
       </nav>
     </div>
   </div>
