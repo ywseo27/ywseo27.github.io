@@ -23,7 +23,7 @@ repository               : "ywseo27/ywseo27.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           :
+  avatar           : "yeonwoo-seo.jpg"
   name             : "Yeonwoo Seo"
   pronouns         : "he/him/his" # example: "she/her"  
   bio              : "M.S. student in Smart City Engineering"
