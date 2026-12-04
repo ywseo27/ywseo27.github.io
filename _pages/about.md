@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "About"
+title: "Yeonwoo Seo"
 permalink: /
 author_profile: true
 redirect_from:
@@ -8,9 +8,19 @@ redirect_from:
   - /about.html
 ---
 
-I am an M.S. student in Smart City Engineering at Seoul National University and a research assistant in the Smart Wayfinders to Innovative Future Transportation (SWIFT) Lab. My advisor is Gyugeun Yoon.
+## Bio
 
-I study public transit operations, with a focus on how rail, bus, and demand-responsive services can work together to improve door-to-door travel. My research interests include multimodal transit, transportation systems optimization, urban transportation, and transportation policy.
+I am an M.S. student in Smart City Engineering at Seoul National University, advised by Gyugeun Yoon. I am also a research assistant in the Smart Wayfinders to Innovative Future Transportation (SWIFT) Lab.
+
+My research focuses on public transit operations. I study how rail, bus, and demand-responsive transit can work together to improve door-to-door travel.
+
+## Research Interest
+
+- Transportation operations
+- Multimodal transit
+- Transportation systems optimization
+- Urban transportation
+- Transportation policy
 
 ## Selected research
 
